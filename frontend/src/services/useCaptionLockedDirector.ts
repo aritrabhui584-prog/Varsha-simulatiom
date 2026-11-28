@@ -884,7 +884,7 @@ export function useCaptionLockedDirector({
           advanceToNextChapter();
         }, 1000);
       }
-    });
+    }, chapter?.severedEnText || 'Time expired. Road submerged under 1.9 meters of water and completely severed.');
     void handle;
   }, [advanceToNextChapter]);
 
@@ -928,7 +928,7 @@ export function useCaptionLockedDirector({
           setIsSpeaking(false);
           startRoadCountdownClock();
         }
-      });
+      }, chapter.warningEnText || chapter.enText);
       return;
     }
 
@@ -999,7 +999,7 @@ export function useCaptionLockedDirector({
           advanceToNextChapter();
         }, 2000);
       }
-    });
+    }, chapter.enText);
   }, [clearActiveTimers, advanceToNextChapter, startRoadCountdownClock]);
 
   // Trigger speech whenever chapter changes

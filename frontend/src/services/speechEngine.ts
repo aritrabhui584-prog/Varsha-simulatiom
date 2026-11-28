@@ -56,11 +56,16 @@ function clearInternalTimers() {
 export function unlockSpeechAudio(): void {
   if (typeof window === 'undefined' || !window.speechSynthesis) return;
   try {
-    const warmUp = new SpeechSynthesisUtterance(' ');
-    warmUp.volume = 0;
-    warmUp.rate = 1.0;
-    warmUp.lang = 'hi-IN';
-    window.speechSynthesis.speak(warmUp);
+    window.speechSynthesis.getVoices();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (!window.speechSynthesis.speaking) {
+      const warmUp = new SpeechSynthesisUtterance('');
+      warmUp.volume = 0;
+      warmUp.rate = 1.0;
+      window.speechSynthesis.speak(warmUp);
+    }
   } catch {
     // Ignore if speechSynthesis is blocked in restricted environments
   }
@@ -285,7 +290,8 @@ export function cancelActiveSpeech(): void {
  */
 export function speakQueuedText(
   text: string,
-  callbacks: SpeechQueueCallbacks = {}
+  callbacks: SpeechQueueCallbacks = {},
+  fallbackEnText?: string
 ): SpeechQueueHandle {
   cancelActiveSpeech();
   const sessionId = activeSessionId;
@@ -294,8 +300,9 @@ export function speakQueuedText(
     return { cancel: () => {} };
   }
 
-  const chunks = splitIntoSpeechChunks(text, 140);
-  if (chunks.length === 0) {
+  const hiChunks = splitIntoSpeechChunks(text, 140);
+  const enChunks = fallbackEnText ? splitIntoSpeechChunks(fallbackEnText, 140) : null;
+  if (hiChunks.length === 0 && (!enChunks || enChunks.length === 0)) {
     callbacks.onEnd?.();
     return { cancel: () => {} };
   }
@@ -323,22 +330,26 @@ export function speakQueuedText(
   const speakChunkAt = (chunkIdx: number, primaryVoice: SpeechSynthesisVoice | null) => {
     if (sessionId !== activeSessionId) return;
 
-    if (chunkIdx >= chunks.length) {
+    const chosenVoice = forceLocalFallback ? resolveLocalFallbackVoice() : primaryVoice;
+    const isHindiVoice = Boolean(chosenVoice && chosenVoice.lang.toLowerCase().startsWith('hi'));
+    const activeChunks = !isHindiVoice && enChunks && enChunks.length > 0 ? enChunks : hiChunks;
+
+    if (chunkIdx >= activeChunks.length) {
       clearInternalTimers();
       window.__varshaActiveUtterance = null;
       callbacks.onEnd?.();
       return;
     }
 
-    const chunk = chunks[chunkIdx];
+    const chunk = activeChunks[chunkIdx];
     const utterance = new SpeechSynthesisUtterance(chunk.text);
-    const chosenVoice = forceLocalFallback ? resolveLocalFallbackVoice() : primaryVoice;
     if (chosenVoice) {
       utterance.voice = chosenVoice;
-      utterance.lang = chosenVoice.lang || 'hi-IN';
+      utterance.lang = chosenVoice.lang || (isHindiVoice ? 'hi-IN' : 'en-IN');
     } else {
-      utterance.lang = 'hi-IN';
+      utterance.lang = enChunks && enChunks.length > 0 ? 'en-IN' : 'hi-IN';
     }
+    utterance.volume = 1.0;
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
 
@@ -420,6 +431,9 @@ export function speakQueuedText(
     };
 
     try {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
       window.speechSynthesis.speak(utterance);
     } catch (err) {
       clearInternalTimers();
