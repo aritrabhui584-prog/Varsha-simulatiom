@@ -1,0 +1,465 @@
+{
+  "type": "FeatureCollection",
+  "name": "Teesta_Corridor_Road_Network_Oct2023_Simulated",
+  "metadata": {
+    "event": "Teesta Flash Flood / South Lhonak GLOF",
+    "event_date": "2023-10-04",
+    "disclaimer": "DEMO / SIMULATED ROAD NETWORK CONDITIONS FOR VARSHA",
+    "total_segments": 17
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ROAD-01",
+      "properties": {
+        "road_id": "RD-001",
+        "road_name": "Chungthang - Lachen Road",
+        "highway_code": "North Sikkim Highway (NH-310A Ext)",
+        "segment": "Chungthang to Lachen via Pegong",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Multi-site roadbed washed out into gorge; bridge gone",
+        "clearance_time_est_days": 24,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 1,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.6464, 27.6039],
+          [88.6180, 27.6250],
+          [88.5873, 27.6412],
+          [88.5690, 27.6780],
+          [88.5500, 27.7167]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-02",
+      "properties": {
+        "road_id": "RD-002",
+        "road_name": "Chungthang - Lachung Road",
+        "highway_code": "Lachung Valley Road",
+        "segment": "Chungthang to Lachung",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "River overflow eroded embankment at junction",
+        "clearance_time_est_days": 20,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 2,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.6464, 27.6039],
+          [88.6810, 27.6320],
+          [88.7150, 27.6600],
+          [88.7431, 27.6891]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-03",
+      "properties": {
+        "road_id": "RD-003",
+        "road_name": "Chungthang - Toong - Mangan Lifeline",
+        "highway_code": "NH-310A",
+        "segment": "Chungthang to Mangan via Toong / Naga",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Naga Bridge destroyed, heavy boulder deposition",
+        "clearance_time_est_days": 18,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 1,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.6464, 27.6039],
+          [88.6380, 27.5750],
+          [88.6251, 27.5412],
+          [88.5850, 27.5210],
+          [88.5321, 27.5054]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-04",
+      "properties": {
+        "road_id": "RD-004",
+        "road_name": "Dzongu Access Road",
+        "highway_code": "Dzongu Tribal Link",
+        "segment": "Sankalang - Passingdang - Shipgyer",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Sankalang Bridge collapsed; valley river level elevated",
+        "clearance_time_est_days": 16,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 2,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.5321, 27.5054],
+          [88.5080, 27.5120],
+          [88.4820, 27.5210],
+          [88.5200, 27.5450],
+          [88.5510, 27.5621]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-05",
+      "properties": {
+        "road_id": "RD-005",
+        "road_name": "Mangan - Phodong Highland Highway",
+        "highway_code": "North Sikkim Highway Upper",
+        "segment": "Mangan to Phodong ridge",
+        "status": "Partially Compromised",
+        "damage_level": "Moderate",
+        "surface_condition": "Single-lane traffic open; mud slips cleared by BRO",
+        "clearance_time_est_days": 2,
+        "traffic_status": "Restricted / Emergency Only",
+        "priority_for_restoration": 3,
+        "color": "#f59e0b",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.5321, 27.5054],
+          [88.5550, 27.4680],
+          [88.5900, 27.4200]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-06",
+      "properties": {
+        "road_id": "RD-006",
+        "road_name": "Phodong - Dikchu Descent Road",
+        "highway_code": "Dikchu Hydel Link",
+        "segment": "Phodong down to Dikchu riverside",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Lower hairpin loops flooded; Dikchu bridge approach fractured",
+        "clearance_time_est_days": 12,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 2,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.5900, 27.4200],
+          [88.5860, 27.4190],
+          [88.5830, 27.4180]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-07",
+      "properties": {
+        "road_id": "RD-007",
+        "road_name": "Dikchu - Makha - Singtam River Road",
+        "highway_code": "Teesta Left Bank Arterial",
+        "segment": "Dikchu to Singtam via Makha",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Submerged riverbank sections; severe scouring",
+        "clearance_time_est_days": 14,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 1,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.5830, 27.4180],
+          [88.5480, 27.3750],
+          [88.5020, 27.3290],
+          [88.4983, 27.2348]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-08",
+      "properties": {
+        "road_id": "RD-008",
+        "road_name": "Singtam - Rangpo Main Corridor (NH-10)",
+        "highway_code": "NH-10 Sikkim Section",
+        "segment": "Singtam to Rangpo",
+        "status": "Severed / Inundated",
+        "damage_level": "Severe",
+        "surface_condition": "Inundated near Indreni bridge & low river points; silt 1-2m",
+        "clearance_time_est_days": 5,
+        "traffic_status": "Closed / Heavy Machinery Only",
+        "priority_for_restoration": 1,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4983, 27.2348],
+          [88.5120, 27.2050],
+          [88.5302, 27.1767]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-09",
+      "properties": {
+        "road_id": "RD-009",
+        "road_name": "Rangpo - Melli (NH-10 Gorge Route)",
+        "highway_code": "NH-10 Interstate Link",
+        "segment": "Rangpo to Melli border",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Multiple cave-ins where Teesta scoured road foundation",
+        "clearance_time_est_days": 8,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 1,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.5302, 27.1767],
+          [88.4920, 27.1350],
+          [88.4552, 27.0911]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-10",
+      "properties": {
+        "road_id": "RD-010",
+        "road_name": "Melli - Teesta Bazaar (NH-10)",
+        "highway_code": "NH-10 Kalimpong Border",
+        "segment": "Melli to Teesta Bazaar bridge",
+        "status": "Severed / Inundated",
+        "damage_level": "Critical",
+        "surface_condition": "Teesta Bazaar market inundated; roadway underwater",
+        "clearance_time_est_days": 10,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 1,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4552, 27.0911],
+          [88.4420, 27.0750],
+          [88.4310, 27.0620]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-11",
+      "properties": {
+        "road_id": "RD-011",
+        "road_name": "Teesta Bazaar - Rambi Bazar (NH-10)",
+        "highway_code": "NH-10 Lower Hills",
+        "segment": "Teesta Bazaar to Rambi",
+        "status": "Severed / Inundated",
+        "damage_level": "Severe",
+        "surface_condition": "Carriageway collapsed at mile 27; river flow across pavement",
+        "clearance_time_est_days": 9,
+        "traffic_status": "Closed to All Traffic",
+        "priority_for_restoration": 2,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4310, 27.0620],
+          [88.4285, 27.0410],
+          [88.4280, 27.0180]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-12",
+      "properties": {
+        "road_id": "RD-012",
+        "road_name": "Rambi Bazar - Kalijhora (NH-10)",
+        "highway_code": "NH-10 Foothills",
+        "segment": "Rambi to Kalijhora",
+        "status": "Blocked by Landslide",
+        "damage_level": "Moderate",
+        "surface_condition": "Massive rockfall blocking both lanes; clearing underway",
+        "clearance_time_est_days": 4,
+        "traffic_status": "Closed / BRO Heavy Earthmoving",
+        "priority_for_restoration": 2,
+        "color": "#f97316",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4280, 27.0180],
+          [88.4390, 26.9740],
+          [88.4520, 26.9310]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-13",
+      "properties": {
+        "road_id": "RD-013",
+        "road_name": "Kalijhora - Sevoke (Coronation Gate)",
+        "highway_code": "NH-10 Entry Stretch",
+        "segment": "Kalijhora to Sevoke Bridge",
+        "status": "Partially Compromised",
+        "damage_level": "Moderate",
+        "surface_condition": "Debris cleared on west lane; single convoy passage allowed",
+        "clearance_time_est_days": 2,
+        "traffic_status": "Emergency Vehicles Only",
+        "priority_for_restoration": 2,
+        "color": "#f59e0b",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4520, 26.9310],
+          [88.4630, 26.9050],
+          [88.4725, 26.8821]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-14",
+      "properties": {
+        "road_id": "RD-014",
+        "road_name": "Sevoke - Gazaldoba Link",
+        "highway_code": "Plains Arterial",
+        "segment": "Sevoke to Gazaldoba Barrage",
+        "status": "Passable / Operational",
+        "damage_level": "None",
+        "surface_condition": "High embankment road operational; police escort for aid trucks",
+        "clearance_time_est_days": 0,
+        "traffic_status": "Open",
+        "priority_for_restoration": 4,
+        "color": "#22c55e",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4725, 26.8821],
+          [88.5240, 26.8180],
+          [88.5890, 26.7540]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-15",
+      "properties": {
+        "road_id": "RD-015",
+        "road_name": "Gazaldoba - Kranti - Domohani Road",
+        "highway_code": "Jalpaiguri Embankment Route",
+        "segment": "Gazaldoba south toward Domohani",
+        "status": "Severed / Inundated",
+        "damage_level": "Severe",
+        "surface_condition": "Domohani flood breach water crossing road; 1.2m depth",
+        "clearance_time_est_days": 6,
+        "traffic_status": "Closed to Surface Traffic",
+        "priority_for_restoration": 2,
+        "color": "#ef4444",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.5890, 26.7540],
+          [88.6410, 26.7320],
+          [88.6820, 26.7110],
+          [88.7250, 26.6350],
+          [88.7610, 26.5620]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-16",
+      "properties": {
+        "road_id": "RD-016",
+        "road_name": "Gangtok - Tarku - Singtam Ridge Alternative",
+        "highway_code": "State Highway 2 High-Pass",
+        "segment": "Gangtok to Tarku down towards Singtam upper ridge",
+        "status": "Passable / Operational",
+        "damage_level": "None",
+        "surface_condition": "All high-ground segments dry and functioning",
+        "clearance_time_est_days": 0,
+        "traffic_status": "Open for Relief Convoys",
+        "priority_for_restoration": 4,
+        "color": "#22c55e",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.6148, 27.3325],
+          [88.5420, 27.2890],
+          [88.4410, 27.2450],
+          [88.4850, 27.2360]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROAD-17",
+      "properties": {
+        "road_id": "RD-017",
+        "road_name": "Kalimpong - Pedong - Algarah Ridge Bypass",
+        "highway_code": "Rishi-Road Kalimpong East",
+        "segment": "Kalimpong to Pedong via Lava Ridge",
+        "status": "Passable / Operational",
+        "damage_level": "None",
+        "surface_condition": "Paved ridge road fully dry and clear",
+        "clearance_time_est_days": 0,
+        "traffic_status": "Open",
+        "priority_for_restoration": 4,
+        "color": "#22c55e",
+        "is_simulated": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4722, 27.0658],
+          [88.5410, 27.1080],
+          [88.6180, 27.1520]
+        ]
+      }
+    }
+  ]
+}

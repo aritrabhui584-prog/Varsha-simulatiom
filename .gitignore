@@ -1,0 +1,19 @@
+# Environment Variables
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Node / Dependencies
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# Python / Virtual Environment
+venv/
+*.pyc
+__pycache__/
+.pytest_cache/

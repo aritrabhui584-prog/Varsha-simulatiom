@@ -1,0 +1,2036 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #06080B;
+    --panel-carbon: #0B0E14;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --bg-canvas: #0A0A0C;
+    --panel-card: #121215;
+    --border-hairline: rgba(244, 244, 240, 0.12);
+    --text-alabaster: #F4F4F0;
+    --text-stone: #9E9E98;
+  }
+
+  body {
+    background-color: #06080B;
+    color: #F8FAFC;
+    background-color: #0A0A0C;
+    color: #F4F4F0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* Technical micro coordinate grid overlay */
+.lunar-grid-bg {
+  background-color: #0A0A0C;
+  background-image:
+    radial-gradient(rgba(244, 244, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to right, rgba(244, 244, 240, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 240, 0.012) 1px, transparent 1px);
+  background-size: 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* Precision scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06080B;
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  background: rgba(244, 244, 240, 0.15);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+  background: rgba(244, 244, 240, 0.28);
+}
+
+/* Leaflet dark theme tweaks & watermark-free tactical styling */
+.leaflet-container {
+  background: #06080B !important;
+  background: #0A0A0C !important;
+  font-family: inherit;
+  width: 100%;
+  height: 100%;
+}
+
+/* True-Color Esri World Imagery satellite tiles with crystal-clear clarity boost */
+.satellite-tiles .leaflet-tile-pane {
+  filter: contrast(1.06) saturate(1.08) brightness(0.96);
+}
+
+/* ArcGIS Dark Gray Canvas tiles: zero API key required, crisp dark slate vector terrain */
+.dark-tactical-tiles .leaflet-tile-pane {
+  filter: brightness(0.88) contrast(1.22);
+}
+
+/* QUAD 04: Darkened grayscale imagery for telecom blackout & silent distress */
+.telecom-imagery-pane .leaflet-tile-pane {
+  filter: grayscale(100%) brightness(38%) contrast(130%);
+}
+
+/* Telemetry popup styling */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0B0E14 !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: #121215 !important;
+  color: #F4F4F0 !important;
+  border: 1px solid rgba(244, 244, 240, 0.14) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8) !important;
+  border-radius: 2px !important;
+}
+
+.leaflet-popup-content {
+  margin: 8px 10px !important;
+  line-height: 1.35 !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-family: "IBM Plex Mono", monospace !important;
+}
+
+/* Strictly forbid transform/pulse animations on Leaflet interactive paths & marker icons to prevent SVG detaching/jitter */
+.leaflet-interactive,
+.leaflet-marker-icon {
+  animation: none !important;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Technical Corner Reticles: 8px x 8px with cyan border for Lunar Base Alpha aesthetic */
+/* Technical Corner Reticles: 8px x 8px with warm alabaster border */
+.corner-bracket-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid rgba(56, 189, 248, 0.45);
+  border-left: 1px solid rgba(56, 189, 248, 0.45);
+  border-top: 1px solid rgba(244, 244, 240, 0.28);
+  border-left: 1px solid rgba(244, 244, 240, 0.28);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.corner-bracket-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid rgba(56, 189, 248, 0.45);
+  border-right: 1px solid rgba(56, 189, 248, 0.45);
+  border-top: 1px solid rgba(244, 244, 240, 0.28);
+  border-right: 1px solid rgba(244, 244, 240, 0.28);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.corner-bracket-bl {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+  border-left: 1px solid rgba(56, 189, 248, 0.45);
+  border-bottom: 1px solid rgba(244, 244, 240, 0.28);
+  border-left: 1px solid rgba(244, 244, 240, 0.28);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.corner-bracket-br {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+  border-right: 1px solid rgba(56, 189, 248, 0.45);
+  border-bottom: 1px solid rgba(244, 244, 240, 0.28);
+  border-right: 1px solid rgba(244, 244, 240, 0.28);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* 250ms Optical Shutter Blink Animation */
+@keyframes optical-shutter {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.shutter-flash {
+  animation: optical-shutter 0.25s ease-in-out forwards;
+}
+
+/* QUAD 01: Natural true-color optical satellite imagery */
+.satellite-tiles .leaflet-tile-pane {
+  filter: contrast(1.06) saturate(1.08);
+}
+
+/* QUAD 02: SAR Radar Earthdata GIBS style (Grayscale 100%, brightness 42%, contrast 130%) */
+.sar-earthdata-pane .leaflet-tile-pane {
+  filter: grayscale(100%) brightness(42%) contrast(130%);
+}
+
+/* QUAD 03 & Act 4 Expanded: Tactical Satellite Imagery with subtle dark contrast */
+.tactical-street-pane .leaflet-tile-pane {
+  filter: brightness(78%) contrast(115%);
+}
+
+/* QUAD 04 & Act 3: NASA VIIRS Night-Light & Telecom Blackout (Grayscale 100%, brightness 26%, contrast 145%) */
+.viirs-night-pane .leaflet-tile-pane {
+  filter: grayscale(100%) brightness(26%) contrast(145%);
+}
+
+/* Active Bypass Corridor & Dotted Rescue Arrow Flow Animation */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.vector-corridor-flow {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+.rescue-arrow-dash {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+/* Target Acquisition Reticle on Epicenter & Corridors */
+.custom-reticle-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.target-acquisition-reticle {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+}
+
+.target-acquisition-reticle .reticle-corner-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid #38BDF8;
+  border-left: 2px solid #38BDF8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+  border-top: 2px solid #F4F4F0;
+  border-left: 2px solid #F4F4F0;
+  filter: drop-shadow(0 0 6px rgba(244, 244, 240, 0.8));
+}
+
+.target-acquisition-reticle .reticle-corner-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid #38BDF8;
+  border-right: 2px solid #38BDF8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+  border-top: 2px solid #F4F4F0;
+  border-right: 2px solid #F4F4F0;
+  filter: drop-shadow(0 0 6px rgba(244, 244, 240, 0.8));
+}
+
+.target-acquisition-reticle .reticle-corner-bl {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-bottom: 2px solid #38BDF8;
+  border-left: 2px solid #38BDF8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+  border-bottom: 2px solid #F4F4F0;
+  border-left: 2px solid #F4F4F0;
+  filter: drop-shadow(0 0 6px rgba(244, 244, 240, 0.8));
+}
+
+.target-acquisition-reticle .reticle-corner-br {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-bottom: 2px solid #38BDF8;
+  border-right: 2px solid #38BDF8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+  border-bottom: 2px solid #F4F4F0;
+  border-right: 2px solid #F4F4F0;
+  filter: drop-shadow(0 0 6px rgba(244, 244, 240, 0.8));
+}
+
+.target-acquisition-reticle .reticle-center-cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+}
+
+.target-acquisition-reticle .reticle-tag {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 6px;
+  white-space: nowrap;
+  background: rgba(11, 14, 20, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.7);
+  color: #38BDF8;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid rgba(244, 244, 240, 0.4);
+  color: #F4F4F0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1.5px 5px;
+  border-radius: 2px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes reticle-pulse {
+
+  0%,
+  100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 4px rgba(244, 244, 240, 0.4));
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(244, 244, 240, 0.8));
+  }
+}
+
+.reticle-animated {
+  animation: reticle-pulse 3.6s ease-in-out infinite;
+}
+
+/* ========================================================================= */
+/* Mapbox GL JS Aerospace Tactical Command Styling                          */
+/* ========================================================================= */
+.mapboxgl-map,
+.mapboxgl-canvas-container,
+.mapboxgl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+
+.sim-map-stage .mapboxgl-map,
+.sim-map-stage .mapboxgl-canvas-container,
+.sim-map-stage .mapboxgl-canvas,
+.quad-map-container .mapboxgl-map,
+.quad-map-container .mapboxgl-canvas-container,
+.quad-map-container .mapboxgl-canvas,
+.quad-grid-container .mapboxgl-map,
+.quad-grid-container .mapboxgl-canvas-container,
+.quad-grid-container .mapboxgl-canvas,
+.quad-panel .mapboxgl-map,
+.quad-panel .mapboxgl-canvas-container,
+.quad-panel .mapboxgl-canvas {
+  z-index: 1 !important;
+}
+
+.mapboxgl-map {
+  background-color: #06080B !important;
+  font-family: "JetBrains Mono", monospace !important;
+  background-color: #0A0A0C !important;
+  font-family: "IBM Plex Mono", monospace !important;
+}
+
+.mapboxgl-canvas {
+  outline: none !important;
+  z-index: 1 !important;
+}
+
+/* Dedicated Frosted Glassmorphism In-Map Telemetry & Status HUD Pills (z-index: 50) */
+.glass-hud-pill {
+  position: relative;
+  z-index: 50 !important;
+  background: rgba(9, 10, 13, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 245, 242, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #F5F5F2;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.glass-hud-pill.absolute,
+.frosted-glass-hud.glass-hud-pill {
+  position: absolute;
+}
+
+/* Remove default Mapbox branding and controls that clash with HUD telemetry */
+.mapboxgl-ctrl-bottom-left,
+.mapboxgl-ctrl-bottom-right,
+.mapboxgl-ctrl-top-left,
+.mapboxgl-ctrl-top-right,
+.mapboxgl-ctrl-attrib,
+.mapboxgl-compact {
+  display: none !important;
+}
+
+/* ========================================================================= */
+/* Tactical SVG Map Markers (Helicopter, HLZ, Rail, Road, Silent Distress)   */
+/* ========================================================================= */
+
+/* 1. Tactical Rescue Helicopter (HELI-RESCUE) */
+.tactical-heli-marker {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.heli-rotor-anim {
+  animation: rotor-spin 0.4s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes rotor-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.heli-callsign-tag {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 2px;
+  white-space: nowrap;
+  background: rgba(11, 14, 20, 0.95);
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #F59E0B;
+  color: #F59E0B;
+  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1.5px 5px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+/* 2. Helipad / Landing Zone (HLZ) */
+.tactical-hlz-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 25;
+}
+
+.hlz-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed #10B981;
+  border: 2px dashed #22C55E;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+  background: rgba(34, 197, 94, 0.12);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+.hlz-center {
+  position: relative;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0B0E14;
+  border: 1.5px solid #10B981;
+  background: #121215;
+  border: 1.5px solid #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hlz-letter {
+  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 900;
+  font-size: 11px;
+  color: #10B981;
+  color: #22C55E;
+  line-height: 1;
+}
+
+.hlz-tag {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 2px;
+  white-space: nowrap;
+  background: rgba(11, 14, 20, 0.95);
+  border: 1px solid rgba(16, 185, 129, 0.6);
+  color: #A7F3D0;
+  font-family: "JetBrains Mono", monospace;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  color: #86EFAC;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1.5px 5px;
+  border-radius: 2px;
+}
+
+/* 3. Railway Station & Washout Marker (RAIL) */
+.tactical-rail-marker {
+  position: relative;
+  background: rgba(11, 14, 20, 0.95);
+  border: 1px solid #38BDF8;
+  color: #38BDF8;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #F59E0B;
+  color: #F59E0B;
+  padding: 2.5px 6px;
+  border-radius: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
+}
+
+.tactical-rail-marker.breached {
+  border-color: #EF4444;
+  color: #EF4444;
+  background: rgba(127, 29, 29, 0.9);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+  animation: pulse-border 3.6s ease-in-out infinite;
+}
+
+/* 4. Roadway & Bridge Marker (ROAD) */
+.tactical-road-marker {
+  position: relative;
+  background: rgba(11, 14, 20, 0.95);
+  border: 1px solid #10B981;
+  color: #10B981;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #22C55E;
+  color: #22C55E;
+  padding: 2.5px 6px;
+  border-radius: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
+}
+
+.tactical-road-marker.submerged {
+  border-color: #EF4444;
+  color: #EF4444;
+  background: rgba(127, 29, 29, 0.9);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+  animation: pulse-border 3.6s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1.0;
+    filter: brightness(1.2);
+  }
+}
+
+/* 5. Silent Distress Village Marker */
+.tactical-silent-distress-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 35;
+  pointer-events: auto;
+}
+
+.distress-center-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #EF4444;
+  border: 2px solid #FFFFFF;
+  border: 2px solid #F4F4F0;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+.distress-badge {
+  margin-top: 3px;
+  white-space: nowrap;
+  background: rgba(11, 14, 20, 0.95);
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #EF4444;
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.distress-name {
+  color: #F8FAFC;
+  color: #F4F4F0;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.distress-score {
+  color: #F59E0B;
+  font-weight: 800;
+}
+
+.distress-status {
+  color: #EF4444;
+  font-weight: 800;
+}
+
+/* 6. Operational Relief Base Marker */
+.tactical-relief-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 22;
+  pointer-events: auto;
+}
+
+.relief-center-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  border: 1.5px solid #064E3B;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+  background: #22C55E;
+  border: 1.5px solid #14532D;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.relief-badge {
+  margin-top: 3px;
+  white-space: nowrap;
+  background: rgba(11, 14, 20, 0.95);
+  border: 1px solid #10B981;
+  color: #10B981;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #22C55E;
+  color: #22C55E;
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+/* 7. Directional Polyline Arrowhead Flow */
+.tactical-arrowhead {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10B981;
+  color: #22C55E;
+}
+
+/* 8. Tactical Boat Launch Dock Marker (BOAT) */
+.tactical-boat-dock-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 24;
+  pointer-events: auto;
+}
+
+.boat-dock-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: #121215;
+  border: 1.5px solid #2DD4BF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2DD4BF;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.4);
+}
+
+.boat-dock-tag {
+  margin-top: 2px;
+  white-space: nowrap;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #2DD4BF;
+  color: #2DD4BF;
+  border-radius: 2px;
+  padding: 1.5px 5px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* 9. Tactical Railway Bridge Marker (RAIL BRIDGE) */
+.tactical-rail-bridge-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 23;
+  pointer-events: auto;
+}
+
+.rail-bridge-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: #121215;
+  border: 1.5px solid #F59E0B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F59E0B;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+}
+
+.rail-bridge-tag {
+  margin-top: 2px;
+  white-space: nowrap;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #F59E0B;
+  color: #F59E0B;
+  border-radius: 2px;
+  padding: 1.5px 5px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* 10. Tactical Staging Hub Marker (STAGING HUB) */
+.tactical-staging-hub-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+.staging-hub-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: #121215;
+  border: 1.5px solid #F4F4F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F4F4F0;
+  box-shadow: 0 0 10px rgba(244, 244, 240, 0.3);
+}
+
+.staging-hub-tag {
+  margin-top: 2px;
+  white-space: nowrap;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid #F4F4F0;
+  color: #F4F4F0;
+  border-radius: 2px;
+  padding: 1.5px 5px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* 11. Coordinate Callout Box on Map */
+.tactical-coordinate-callout {
+  background: #121215 !important;
+  border: 1px solid rgba(244, 244, 240, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 12px rgba(244, 244, 240, 0.15) !important;
+  border-radius: 2px !important;
+  padding: 8px 10px !important;
+  font-family: "IBM Plex Mono", monospace !important;
+  color: #F4F4F0 !important;
+  max-width: 340px !important;
+  pointer-events: auto !important;
+  z-index: 50 !important;
+}
+
+.tactical-coordinate-callout .mapboxgl-popup-content {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.tactical-coordinate-callout .mapboxgl-popup-tip {
+  border-top-color: #121215 !important;
+  border-bottom-color: #121215 !important;
+}
+
+.tactical-coordinate-callout .mapboxgl-popup-close-button {
+  color: #9E9E98 !important;
+  padding: 4px 6px !important;
+  font-size: 14px !important;
+  right: 4px !important;
+  top: 4px !important;
+}
+
+.tactical-coordinate-callout .mapboxgl-popup-close-button:hover {
+  color: #F4F4F0 !important;
+  background: transparent !important;
+}
+
+/* 12. Animated Audio Equalizer Bars for Caption Talkback */
+@keyframes eq-bar {
+
+  0%,
+  100% {
+    height: 3px;
+  }
+
+  50% {
+    height: 12px;
+  }
+}
+
+.animate-eq-bar-1 {
+  display: inline-block;
+  animation: eq-bar 0.5s ease-in-out infinite;
+}
+
+.animate-eq-bar-2 {
+  display: inline-block;
+  animation: eq-bar 0.35s ease-in-out infinite 0.1s;
+}
+
+.animate-eq-bar-3 {
+  display: inline-block;
+  animation: eq-bar 0.6s ease-in-out infinite 0.2s;
+}
+
+.animate-eq-bar-4 {
+  display: inline-block;
+  animation: eq-bar 0.45s ease-in-out infinite 0.15s;
+}
+
+/* 13. NASA VIIRS Night Light Halos & Blackout Voids (Quad 02) */
+.night-city-halo {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.75) 0%, rgba(245, 158, 11, 0.3) 45%, rgba(245, 158, 11, 0) 75%);
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.night-city-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 12px #F59E0B;
+}
+
+.night-city-tag {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
+  background: rgba(10, 10, 12, 0.92);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #F59E0B;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.night-blackout-void {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  background: radial-gradient(circle, rgba(6, 8, 11, 0.98) 0%, rgba(6, 8, 11, 0.8) 50%, rgba(6, 8, 11, 0) 90%);
+  border: 1.5px dashed rgba(239, 68, 68, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.night-void-center {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0A0A0C;
+  border: 1.5px solid #EF4444;
+}
+
+.night-void-tag {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
+  background: rgba(18, 18, 21, 0.95);
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  color: #EF4444;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* 14. Telecom Tower & RF Coverage Rings (Quad 03) */
+.tactical-tower-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tower-icon-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0A0A0C;
+  border: 1.5px solid #22C55E;
+  color: #22C55E;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+}
+
+.tower-icon-box.offline {
+  border-color: #EF4444;
+  color: #EF4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.tower-rf-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 197, 94, 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: tower-pulse 3.6s infinite ease-out;
+}
+
+.tower-rf-ring.offline {
+  border: 1.5px dashed rgba(239, 68, 68, 0.4);
+  animation: none;
+}
+
+@keyframes tower-pulse {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.9;
+  }
+
+  100% {
+    width: 65px;
+    height: 65px;
+    opacity: 0;
+  }
+}
+
+.tower-label-badge {
+  margin-top: 3px;
+  background: rgba(10, 10, 12, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* 15. Broadcast Motion Director & Editorial Transitions */
+@keyframes caption-slide-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-caption-slide-fade {
+  animation: caption-slide-fade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scanline-sweep {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  85% {
+    opacity: 0.85;
+  }
+
+  100% {
+    top: 120%;
+    opacity: 0;
+  }
+}
+
+.scanline-sweep-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent 0%, rgba(45, 212, 191, 0.22) 50%, rgba(45, 212, 191, 0.05) 52%, transparent 100%);
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.35);
+  pointer-events: none;
+  z-index: 25;
+  animation: scanline-sweep 2.4s ease-in-out infinite;
+}
+
+.beat-progress-track {
+  height: 2.5px;
+  background: rgba(244, 244, 240, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.beat-progress-fill {
+  height: 100%;
+  background: #F4F4F0;
+  transition: width 0.05s linear;
+  border-radius: 2px;
+}
+
+/* ========================================================================= */
+/* 4-Quadrant Tactical Satellite Grid Framing & Margins                      */
+/* ========================================================================= */
+.quad-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  background-color: #090A0D;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.quad-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(245, 245, 242, 0.18);
+  border-radius: 4px;
+  background-color: #111318;
+}
+
+.quad-panel.is-hidden {
+  display: none !important;
+}
+
+.quad-panel.is-expanded {
+  grid-column: span 2 / span 2 !important;
+  grid-row: span 2 / span 2 !important;
+  z-index: 20 !important;
+}
+
+/* ========================================================================= */
+/* Single-Line 34px Quadrant Header                                          */
+/* ========================================================================= */
+/* Clean Single-Line Top Header & Quadrant Headers                           */
+/* ========================================================================= */
+#top-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 10px !important;
+  height: 50px !important;
+  width: 100vw !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background-color: #090A0D !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  z-index: 30 !important;
+}
+
+.quad-header {
+  height: 32px !important;
+  background-color: #090A0D;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 10;
+  flex-shrink: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  user-select: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ========================================================================= */
+/* Decluttered 10px Circular Tactical Pins & Floating Hover Cards            */
+/* ========================================================================= */
+.tactical-village-pin {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 25;
+  pointer-events: auto;
+  border: 1.5px solid #F5F5F2;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.85);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tactical-village-pin:hover {
+  transform: scale(1.4);
+  z-index: 60 !important;
+}
+
+.tactical-village-pin.pin-safe {
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+}
+
+.tactical-village-pin.pin-at-risk {
+  background: #F59E0B;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+}
+
+.tactical-village-pin.pin-isolated {
+  background: #EF4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+/* Floating Hover Tooltip Card (Zero map clutter, visible only on hover) */
+.tactical-pin-hover-card {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 10, 13, 0.96);
+  border: 1px solid rgba(245, 245, 242, 0.3);
+  border-radius: 2px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.95);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tactical-village-pin:hover .tactical-pin-hover-card {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 3 Permanent Tactical Callout Tags per Quadrant */
+.permanent-callout-tag {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(9, 10, 13, 0.95);
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.9);
+  z-index: 40;
+}
+
+.permanent-callout-tag.tag-distress {
+  border: 1.5px solid #EF4444;
+  color: #EF4444;
+}
+
+.permanent-callout-tag.tag-staging {
+  border: 1.5px solid #22C55E;
+  color: #22C55E;
+}
+
+.permanent-callout-tag.tag-shelter {
+  border: 1.5px solid #22C55E;
+  color: #22C55E;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.5);
+}
+
+/* Primary Staging Hub Pin */
+.tactical-hub-pin {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  z-index: 30;
+  pointer-events: auto;
+  border: 1.5px solid #F5F5F2;
+  background: #22C55E;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Elevated Ridge Helipad (HLZ) Safe Shelter Pin - Container Wrapper (Neutral, no double-borders) */
+.tactical-shelter-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 30;
+  pointer-events: auto;
+  transition: transform 0.2s ease;
+}
+
+.tactical-shelter-pin:hover {
+  transform: scale(1.06);
+}
+
+.helipad-h-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.helipad-letter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 900;
+  color: #22C55E;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  letter-spacing: -0.05em;
+}
+
+/* Safe Viewport Offset for Left-Border Markers */
+.tactical-relief-marker.clamped-left {
+  align-items: flex-start !important;
+  padding-left: 12px !important;
+}
+
+.tactical-relief-marker.clamped-left .relief-badge {
+  transform: translateX(8px);
+}
+
+/* ========================================================================= */
+/* Animated Mobile Tower & Wi-Fi/Cellular Signal Wave SVG Badges & Ripples   */
+/* ========================================================================= */
+.cellular-signal-badge {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(9, 10, 13, 0.94);
+  padding: 2px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 35;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+  animation: badge-appear 0.3s ease-out forwards;
+}
+
+.cellular-signal-badge.online,
+.telecom-badge-calm {
+  opacity: 1 !important;
+  background: rgba(9, 10, 13, 0.82) !important;
+  border: 1px solid #22C55E !important;
+  color: #22C55E !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+  animation: telecom-badge-halo 3.2s ease-in-out infinite;
+}
+
+@keyframes telecom-badge-halo {
+
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+  }
+}
+
+.highway-badge,
+.bridge-badge,
+.bridge-status-pin {
+  opacity: 1 !important;
+  animation: none;
+}
+
+.cellular-signal-badge.offline {
+  border: 1.5px solid #EF4444;
+  color: #EF4444;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.6);
+  animation: badge-shatter 0.4s ease-out forwards;
+}
+
+/* Concentric RF Signal Ripples for Chapter 01 (Pre-Flood) */
+.signal-ripple-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.signal-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid #22C55E;
+  opacity: 0;
+  pointer-events: none;
+  animation: rf-signal-expand 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.signal-ripple.ripple-1 {
+  animation-delay: 0s;
+}
+
+.signal-ripple.ripple-2 {
+  animation-delay: 0.7s;
+}
+
+.signal-ripple.ripple-3 {
+  animation-delay: 1.4s;
+}
+
+@keyframes rf-signal-expand {
+  0% {
+    width: 8px;
+    height: 8px;
+    opacity: 0.9;
+    border-color: #22C55E;
+  }
+
+  70% {
+    opacity: 0.35;
+    border-color: #22C55E;
+  }
+
+  100% {
+    width: 48px;
+    height: 48px;
+    opacity: 0;
+    border-color: #22C55E;
+  }
+}
+
+/* Static Dotted Crimson Circle for Silent Distress Villages (Chapter 03) */
+.distress-dotted-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px dashed #EF4444;
+  pointer-events: none;
+  z-index: 28;
+  animation: distress-ring-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes distress-ring-pulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.75);
+  }
+}
+
+@keyframes badge-appear {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px) scale(0.85);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes badge-shatter {
+  0% {
+    transform: translateX(-50%) scale(1.25);
+    filter: brightness(2);
+  }
+
+  40% {
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Live HUD Water Level Gauge (Chapter 02) */
+.hud-water-level-card {
+  position: relative;
+  z-index: 50 !important;
+  background: rgba(9, 10, 13, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid #38BDF8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 189, 248, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  pointer-events: auto;
+  color: #F5F5F2;
+}
+
+/* Mobile Network Tower Marker (MobileNetworkLayer - 42px x 42px, z-index: 60) */
+.telecom-tower-marker {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50%;
+  background: rgba(9, 10, 13, 0.92);
+  border: 2.5px solid #22C55E;
+  /* flips to #EF4444 on blackout */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75), 0 0 14px rgba(34, 197, 94, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60 !important;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.telecom-tower-marker.dead {
+  border-color: #EF4444;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75), 0 0 16px rgba(239, 68, 68, 0.7);
+}
+
+.telecom-tower-marker svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block;
+  flex-shrink: 0;
+}
+
+.mobile-tower-marker-container {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 35;
+  transition: transform 0.3s ease;
+}
+
+.mobile-tower-marker-container:hover {
+  transform: scale(1.1);
+}
+
+.tower-circular-shield {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #090A0D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tower-circular-shield.online {
+  border: 2px solid #22C55E;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.65), inset 0 0 8px rgba(34, 197, 94, 0.2);
+}
+
+.tower-circular-shield.dead {
+  border: 2px solid #EF4444;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.75), inset 0 0 8px rgba(239, 68, 68, 0.3);
+  animation: tower-shield-dead-shake 0.5s ease-in-out;
+}
+
+@keyframes tower-shield-dead-shake {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(0.92) rotate(-4deg);
+  }
+
+  75% {
+    transform: scale(1.04) rotate(4deg);
+  }
+}
+
+.tower-status-pill {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 10, 13, 0.94);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 2.5px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.tower-status-pill.online {
+  border: 1.5px solid #22C55E;
+  color: #22C55E;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+}
+
+.tower-status-pill.dead {
+  border: 1.5px solid #EF4444;
+  color: #EF4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+/* Telecom Tower Concentric Sonar Radar Rings (Chapter 01) */
+.tower-sonar-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.tower-sonar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid #22C55E;
+  opacity: 0;
+  pointer-events: none;
+  animation: tower-sonar-expand 3.2s cubic-bezier(0.1, 0.7, 0.1, 1) infinite;
+}
+
+.tower-sonar-ring.ring-1 {
+  animation-delay: 0s;
+}
+
+.tower-sonar-ring.ring-2 {
+  animation-delay: 1.0s;
+}
+
+.tower-sonar-ring.ring-3 {
+  animation-delay: 2.0s;
+}
+
+@keyframes tower-sonar-expand {
+  0% {
+    width: 8px;
+    height: 8px;
+    opacity: 0.95;
+    border-color: #22C55E;
+  }
+
+  50% {
+    opacity: 0.65;
+    border-color: #22C55E;
+  }
+
+  100% {
+    width: 68px;
+    height: 68px;
+    opacity: 0;
+    border-color: #22C55E;
+  }
+}
+
+/* Target Lock Reticle Crosshair Pulse (Chapter 03) */
+.target-lock-reticle-wrapper {
+  animation: target-lock-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes target-lock-breathe {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.5));
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.9));
+  }
+}
+
+/* =========================================================================
+   Frosted Glassmorphism Floating HUDs & Calm 3.6s Pulse Timing
+   ========================================================================= */
+.frosted-glass-hud {
+  position: absolute;
+  z-index: 50 !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(9, 10, 13, 0.72);
+  border: 1px solid rgba(245, 245, 242, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  line-height: 1.35;
+  font-family: 'IBM Plex Mono', monospace;
+  pointer-events: auto;
+  color: #F5F5F2;
+}
+
+.frosted-glass-hud-top-left {
+  top: 42px;
+  left: 12px;
+}
+
+.frosted-glass-hud-bottom-left {
+  bottom: 12px;
+  left: 12px;
+}
+
+.calm-pulse {
+  animation: calm-pulse-timing 3.6s ease-in-out infinite;
+}
+
+@keyframes calm-pulse-timing {
+
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1.0;
+  }
+}
+
+/* Dead Tower Signal collapse in Chapter 02 & 03 */
+.tower-sonar-ring.dead {
+  border-color: #EF4444;
+  animation: none;
+  opacity: 0.85;
+  width: 14px;
+  height: 14px;
+}
+
+.tower-sonar-ring.cutoff {
+  border-color: #EF4444;
+  animation: tower-cutoff-collapse 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes tower-cutoff-collapse {
+  0% {
+    width: 48px;
+    height: 48px;
+    opacity: 0.9;
+    border-color: #22C55E;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  35% {
+    width: 22px;
+    height: 22px;
+    opacity: 1;
+    border-color: #EF4444;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+  }
+
+  100% {
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+    border-color: #EF4444;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  }
+}
+
+/* Warm City Lights Flicker and Extinguish (Chapter 03 Night Blackout) */
+@keyframes city-lights-blackout {
+  0% {
+    opacity: 0.90;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  35% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.80;
+  }
+
+  65% {
+    opacity: 0.15;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 0.0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+}
+
+.city-light-flicker-extinguish {
+  animation: city-lights-blackout 4.2s ease-out forwards;
+}
+
+/* Upstream Breach Origin Pulsing Ring */
+.breach-origin-pin {
+  animation: breach-origin-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes breach-origin-pulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 28px rgba(239, 68, 68, 1.0);
+  }
+}
+
+/* Global Anti-Strobing Overrides: Replace all fast/abrupt opacity flashing with calm breathing */
+.animate-pulse {
+  animation: calm-pulse-global 3.6s ease-in-out infinite !important;
+}
+
+.animate-ping {
+  animation: calm-ping-global 3.6s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+}
+
+@keyframes calm-pulse-global {
+
+  0%,
+  100% {
+    opacity: 0.65;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.2);
+  }
+
+  50% {
+    opacity: 1.0;
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+  }
+}
+
+@keyframes calm-ping-global {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  75%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.calm-pulse {
+  animation: calm-pulse-global 3.6s ease-in-out infinite !important;
+}
+
+/* Live Tactical Moving Vehicle Markers (Separate Outer Anchor vs Inner Visual Badge) */
+.varsha-vehicle-anchor {
+  width: 48px !important;
+  height: 48px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 80 !important;
+}
+
+.varsha-vehicle-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(9, 10, 13, 0.92);
+  border: 2.5px solid #22C55E;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 12px rgba(34, 197, 94, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.varsha-vehicle-badge svg {
+  width: 24px !important;
+  height: 24px !important;
+  display: block;
+  flex-shrink: 0;
+}
+
+.varsha-vehicle-callout {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 81;
+}
+
+.rescue-vehicle-marker {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50%;
+  background: rgba(9, 10, 13, 0.92);
+  border: 2.5px solid #22C55E;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 12px rgba(34, 197, 94, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60 !important;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rescue-vehicle-marker svg {
+  width: 24px !important;
+  height: 24px !important;
+  display: block;
+  flex-shrink: 0;
+}
+
+.rescue-vehicle-marker .rescue-vehicle-callout {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 61;
+}
+
+.vehicle-marker-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform;
+}
+
+.vehicle-marker-container .calm-pulse {
+  animation: calm-pulse-global 2.4s ease-in-out infinite !important;
+}
+
+.heli-rotor-anim {
+  animation: rotor-spin 0.35s linear infinite;
+  transform-origin: center;
+}

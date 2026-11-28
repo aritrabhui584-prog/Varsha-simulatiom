@@ -1,0 +1,76 @@
+{
+  "mission_metadata": {
+    "project": "VARSHA Disaster Intelligence Platform",
+    "event_name": "October 2023 Teesta Glacial Lake Outburst Flash Flood (Simulated Demo)",
+    "scenario_date": "2023-10-04",
+    "data_disclaimer": "ALL SATELLITE RADIANCES AND SAR RETRIEVALS ARE SIMULATED / SYNTHETIC FOR DEMONSTRATION PURPOSES ONLY",
+    "provenance": "Calibrated against published disaster research parameters for the 2023 Teesta GLOF event",
+    "status": "Verified Offline Prototype"
+  },
+  "viirs_night_light": {
+    "sensor": "Suomi-NPP / NOAA-20 VIIRS Day/Night Band (DNB)",
+    "baseline_pass_utc": "2023-10-02T01:25:00Z",
+    "post_event_pass_utc": "2023-10-04T02:45:00Z",
+    "spatial_resolution": "750m at nadir",
+    "units": "nanoWatts / cm² / sr (nW/cm²/sr)",
+    "cloud_mask_applied": true,
+    "blackout_threshold_drop_pct": 50.0,
+    "total_settlements_analyzed": 24,
+    "blackout_settlements_detected": 10,
+    "grid_failure_extent_km": 88.5,
+    "village_radiances": [
+      { "village_id": "VIL-001", "name": "Chungthang", "baseline": 54.2, "post_flood": 2.1, "drop_pct": 96.1, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-002", "name": "Pegong / Munshithang", "baseline": 28.5, "post_flood": 1.4, "drop_pct": 95.1, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-003", "name": "Lachen", "baseline": 42.1, "post_flood": 3.8, "drop_pct": 91.0, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-004", "name": "Lachung", "baseline": 44.0, "post_flood": 4.1, "drop_pct": 90.7, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-005", "name": "Naga / Toong", "baseline": 26.3, "post_flood": 2.0, "drop_pct": 92.4, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-006", "name": "Shipgyer", "baseline": 19.8, "post_flood": 1.9, "drop_pct": 90.4, "blackout": true, "confidence": "Moderate" },
+      { "village_id": "VIL-007", "name": "Passingdang (Dzongu)", "baseline": 31.0, "post_flood": 3.6, "drop_pct": 88.4, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-008", "name": "Mangan Town Periphery", "baseline": 68.7, "post_flood": 32.4, "drop_pct": 52.8, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-009", "name": "Phodong", "baseline": 39.4, "post_flood": 28.1, "drop_pct": 28.7, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-010", "name": "Dikchu", "baseline": 58.6, "post_flood": 5.4, "drop_pct": 90.8, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-011", "name": "Makha", "baseline": 43.8, "post_flood": 14.2, "drop_pct": 67.6, "blackout": true, "confidence": "Moderate" },
+      { "village_id": "VIL-012", "name": "Singtam Lower Bazar", "baseline": 82.5, "post_flood": 11.2, "drop_pct": 86.4, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-013", "name": "Tarku", "baseline": 36.1, "post_flood": 29.5, "drop_pct": 18.3, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-014", "name": "Rangpo Ground & Mining Area", "baseline": 79.4, "post_flood": 16.3, "drop_pct": 79.5, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-015", "name": "Melli Riverfront", "baseline": 59.2, "post_flood": 9.5, "drop_pct": 83.9, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-016", "name": "Teesta Bazaar", "baseline": 65.4, "post_flood": 3.7, "drop_pct": 94.3, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-017", "name": "Pedong", "baseline": 48.0, "post_flood": 42.1, "drop_pct": 12.3, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-018", "name": "Rambi Bazar", "baseline": 41.2, "post_flood": 6.8, "drop_pct": 83.5, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-019", "name": "Kalijhora", "baseline": 45.3, "post_flood": 11.5, "drop_pct": 74.6, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-020", "name": "Sevoke / Coronation Bridge", "baseline": 61.8, "post_flood": 34.0, "drop_pct": 45.0, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-021", "name": "Gazaldoba (Barrage Downstream)", "baseline": 52.0, "post_flood": 24.3, "drop_pct": 53.3, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-022", "name": "Domohani Embankment Colony", "baseline": 49.7, "post_flood": 8.3, "drop_pct": 83.3, "blackout": true, "confidence": "High" },
+      { "village_id": "VIL-023", "name": "Jalpaiguri Sadar (Lowland Wards)", "baseline": 88.1, "post_flood": 45.6, "drop_pct": 48.2, "blackout": false, "confidence": "High" },
+      { "village_id": "VIL-024", "name": "Kranti", "baseline": 43.5, "post_flood": 19.8, "drop_pct": 54.5, "blackout": false, "confidence": "Moderate" }
+    ]
+  },
+  "sar_water_detection": {
+    "sensor": "Sentinel-1 Synthetic Aperture Radar (C-Band SAR)",
+    "observation_time_utc": "2023-10-04T12:15:00Z",
+    "polarization": "VV + VH",
+    "methodology": "Dual-polarization ratio thresholding & interferometric coherence change detection",
+    "water_extent_sq_km": 64.8,
+    "turbid_silt_signature_detected": true,
+    "valley_confinement_factor": 0.88,
+    "riverbank_erosion_zones_km": 42.0,
+    "high_confidence_inundation_zones": [
+      { "zone": "Chungthang Dam Basin", "inundation_depth_m": 8.5, "status": "Infrastructure Washout" },
+      { "zone": "Singtam Lower Commercial Sector", "inundation_depth_m": 4.2, "status": "Submerged Silt Deposits" },
+      { "zone": "Rangpo Border Football Ground", "inundation_depth_m": 3.8, "status": "Sediment Flood Plain" },
+      { "zone": "Teesta Bazaar Bottleneck", "inundation_depth_m": 7.0, "status": "Complete Gorge Choke" },
+      { "zone": "Domohani / Mainaguri Lowlands", "inundation_depth_m": 2.4, "status": "Embankment Breach Sheet Flood" }
+    ]
+  },
+  "high_res_optical": {
+    "sensor": "Simulated Cartosat-2 / PlanetScope Optical Constellation",
+    "observation_time_utc": "2023-10-05T04:30:00Z",
+    "cloud_obscuration_pct": 22.0,
+    "key_findings": [
+      "South Lhonak proglacial moraine breach scar clearly resolved; moraine wall opening ~100m wide.",
+      "Teesta-III 1200MW dam structure overtopped; downstream sluice and spillway severed.",
+      "Loss of 6 major vehicular and pedestrian bridges confirmed between Chungthang and Melli.",
+      "NH-10 road formation collapsed into Teesta river at 14 distinct chainage locations."
+    ]
+  }
+}

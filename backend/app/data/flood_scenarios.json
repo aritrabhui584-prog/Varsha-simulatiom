@@ -1,0 +1,84 @@
+[
+  {
+    "scenario_id": "SCN-01",
+    "name": "Pre-Event Baseline",
+    "timestamp_ist": "2023-10-03 22:00 IST",
+    "stage": "Baseline",
+    "river_stage_meters": 3.2,
+    "flow_rate_cumecs": 850,
+    "isolated_villages_count": 0,
+    "blackout_villages_count": 0,
+    "high_risk_villages_count": 0,
+    "affected_population": 0,
+    "status": "Normal Operations",
+    "description": "Normal autumn post-monsoon base flow across Teesta river basin. Power grid normal, roads fully open, weather cloudy over North Sikkim glaciated terrain.",
+    "key_events": [
+      "21:30 IST: Heavy localized cloudburst activity recorded in South Lhonak glacial lake catchment.",
+      "22:00 IST: Normal telemetry readings at Chungthang Teesta-III reservoir."
+    ],
+    "is_simulated": true
+  },
+  {
+    "scenario_id": "SCN-02",
+    "name": "Peak GLOF Surge & Dam Overtopping",
+    "timestamp_ist": "2023-10-04 03:30 IST",
+    "stage": "Peak Surge",
+    "river_stage_meters": 18.5,
+    "flow_rate_cumecs": 14200,
+    "isolated_villages_count": 6,
+    "blackout_villages_count": 8,
+    "high_risk_villages_count": 8,
+    "affected_population": 12800,
+    "status": "Maximum Flash Wave",
+    "description": "South Lhonak moraine dam failure releases an estimated 45-50 million cubic meters of water. High-velocity debris wave overtops and destroys Chungthang Dam; downstream surge velocity exceeding 50 km/h.",
+    "key_events": [
+      "01:45 IST: Moraine barrier breached at South Lhonak lake (5,200m ASL).",
+      "02:40 IST: Flash wave strikes Chungthang; 60MW Teesta-III hydro infrastructure devastated.",
+      "03:15 IST: North Sikkim transmission lines severed; total power blackout across Mangan district.",
+      "03:30 IST: Water level rises 15+ meters above danger mark at Dikchu hydel gates."
+    ],
+    "is_simulated": true
+  },
+  {
+    "scenario_id": "SCN-03",
+    "name": "Downstream Inundation & Gorge Compression",
+    "timestamp_ist": "2023-10-04 09:30 IST",
+    "stage": "Downstream Peak",
+    "river_stage_meters": 14.8,
+    "flow_rate_cumecs": 11500,
+    "isolated_villages_count": 11,
+    "blackout_villages_count": 10,
+    "high_risk_villages_count": 11,
+    "affected_population": 42500,
+    "status": "Widespread Inundation",
+    "description": "Surge propagates through Singtam, Rangpo, and Teesta Bazaar. River gorge causes backwater effect; NH-10 severed at multiple locations; plains of Jalpaiguri encounter massive discharge.",
+    "key_events": [
+      "06:30 IST: Singtam Indreni suspension bridge swept away; military vehicle camp flooded.",
+      "07:45 IST: Rangpo lower ground and state border police checkpost submerged.",
+      "08:30 IST: Teesta Bazaar market submerged up to first floor levels; NH-10 cutoff between Siliguri and Sikkim.",
+      "09:15 IST: Teesta Barrage at Gazaldoba opens all 45 radial gates discharging 225,000 cusecs."
+    ],
+    "is_simulated": true
+  },
+  {
+    "scenario_id": "SCN-04",
+    "name": "Current Assessment & Isolation Operations",
+    "timestamp_ist": "2023-10-05 12:00 IST",
+    "stage": "Current Assessment",
+    "river_stage_meters": 9.4,
+    "flow_rate_cumecs": 4200,
+    "isolated_villages_count": 10,
+    "blackout_villages_count": 10,
+    "high_risk_villages_count": 10,
+    "affected_population": 38600,
+    "status": "Triage & Rescue Phase",
+    "description": "Floodwaters have begun receding, revealing immense silt deposition (2-6m) and complete severance of 10 mountain and floodplain settlements. Air rescue and foot-trek logistical lines active.",
+    "key_events": [
+      "08:00 IST: First IAF Mi-17 and ALH reconnaissance sorties launch from Bagdogra airbase.",
+      "10:00 IST: NDRF 2nd Battalion deploys inflatable rescue boats in Jalpaiguri/Domohani floodplain.",
+      "11:30 IST: BRO launches Project Swastik emergency bailey bridge recon at Toong and Singtam.",
+      "12:00 IST: VARSHA automated priority matrix flags Chungthang, Dzongu, Dikchu, Teesta Bazaar for immediate airborne aid."
+    ],
+    "is_simulated": true
+  }
+]
