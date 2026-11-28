@@ -22,6 +22,6 @@ services:
         fromService:
           type: web
           name: varsha-backend
-          property: url
+          property: host
       - key: VITE_MAPBOX_TOKEN
         sync: false

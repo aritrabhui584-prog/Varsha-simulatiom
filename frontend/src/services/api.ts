@@ -8,7 +8,10 @@ import {
 } from '../types';
 
 const ENV_BASE = (import.meta as any).env?.VITE_API_BASE_URL;
-const API_BASE = ENV_BASE ? `${ENV_BASE.replace(/\/$/, '')}/api` : '/api';
+const NORMALIZED_BASE = ENV_BASE
+  ? (ENV_BASE.startsWith('http://') || ENV_BASE.startsWith('https://') ? ENV_BASE : `https://${ENV_BASE}`)
+  : '';
+const API_BASE = NORMALIZED_BASE ? `${NORMALIZED_BASE.replace(/\/$/, '')}/api` : '/api';
 
 export class ApiError extends Error {
   status: number;
